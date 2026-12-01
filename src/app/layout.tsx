@@ -3,8 +3,9 @@ import "@carbon/charts-react/styles.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Puja Readiness Portal",
-  description: "Puja readiness inspection portal.",
+  title: "District Integrated Service Administrative, Purba Medinipur",
+  description:
+    "A secure district services and administrative workspace for Purba Medinipur.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -66,55 +66,58 @@ export default function LoginPage() {
       <section className="login-aside" aria-label="Welcome">
         <div className="login-aside__brand">
           <span className="login-aside__brand-mark" aria-hidden="true">
-            R
+            D
           </span>
-          <span>Purba Medinipur Puja Readiness Portal</span>
+          <span>District Integrated Service Administrative Portal</span>
         </div>
         <div className="login-aside__content">
-          <p className="login-aside__eyebrow">PURBA MEDINIPUR PUJA READINESS PORTAL</p>
+          <p className="login-aside__eyebrow">
+            PURBA MEDINIPUR · DISTRICT SERVICES
+          </p>
           <h1 className="login-aside__title">
-            Every ghat, ready for the season.
+            District services, in one place.
           </h1>
           <p className="login-aside__description">
-            Coordinate puja preparations with a clear view of inspections,
-            safety arrangements, and actions that still need attention.
+            A secure workspace for Purba Medinipur&apos;s administrative
+            services and tools. Sign in to open the modules assigned to your
+            role.
           </p>
           <figure className="login-aside__artwork">
             <Image
-              src="/chhath-puja.svg"
-              alt="Devotees offering arghya to the rising sun beside a river during Chhath Puja"
+              src="/district-services.svg"
+              alt="Illustration of a district administrative office and connected public service points"
               width={1200}
               height={650}
               priority
             />
-            <figcaption>Chhath Puja · Arghya at sunrise</figcaption>
+            <figcaption>District administration · Connected services</figcaption>
           </figure>
           <ul className="login-aside__features">
             <li>
               <span aria-hidden="true">01</span>
               <div>
-                <strong>Ghat register</strong>
-                <p>Keep sub-divisions, blocks and local contacts up to date.</p>
+                <strong>Service modules</strong>
+                <p>Open the services assigned to your account.</p>
               </div>
             </li>
             <li>
               <span aria-hidden="true">02</span>
               <div>
-                <strong>Readiness inspections</strong>
-                <p>Review safety arrangements and inspection findings.</p>
+                <strong>Role-based access</strong>
+                <p>Sign in securely to the tools available for your role.</p>
               </div>
             </li>
             <li>
               <span aria-hidden="true">03</span>
               <div>
-                <strong>Action tracking</strong>
-                <p>Follow deficiencies through to rectification.</p>
+                <strong>District workspace</strong>
+                <p>Administrative services brought together in one portal.</p>
               </div>
             </li>
           </ul>
         </div>
         <p className="login-aside__footer">
-          A shared workspace for coordinated puja readiness.
+          A shared digital workspace for Purba Medinipur.
         </p>
       </section>
 

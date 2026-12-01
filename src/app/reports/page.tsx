@@ -211,7 +211,8 @@ interface UserProfile {
   id: string;
   username: string;
   name: string;
-  role: "admin" | "user";
+  role: "admin" | "user" | "super_admin";
+  moduleRoles?: Record<string, "user" | "admin">;
 }
 
 const AREA_LABELS: Record<AreaKey, string> = {

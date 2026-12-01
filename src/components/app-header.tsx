@@ -12,14 +12,16 @@ import { Button, Header, HeaderName } from "@carbon/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { MODULES } from "@/lib/modules";
 
-type UserRole = "user" | "admin";
+type UserRole = "user" | "admin" | "super_admin";
 
 interface AppHeaderProps {
   user?: {
     name: string;
     username?: string;
     role?: UserRole;
+    moduleRoles?: Record<string, "user" | "admin">;
   } | null;
   onSignOut: () => void;
   ariaLabel?: string;
@@ -28,12 +30,19 @@ interface AppHeaderProps {
 export function AppHeader({
   user,
   onSignOut,
-  ariaLabel = "Puja Readiness Portal",
+  ariaLabel = "District Integrated Service Administrative Portal",
 }: AppHeaderProps) {
   const pathname = usePathname();
   const [isNavigationOpen, setIsNavigationOpen] = useState(false);
 
   const closeNavigation = () => setIsNavigationOpen(false);
+  const availableModules = MODULES.filter(
+    (module) =>
+      user?.role === "super_admin" ||
+      user?.moduleRoles?.[module.id] !== undefined ||
+      (user !== null && user !== undefined && user.moduleRoles === undefined),
+  );
+  const homeHref = "/dashboard";
 
   return (
     <Header className="app-shell-header" aria-label={ariaLabel}>
@@ -50,8 +59,12 @@ export function AppHeader({
         aria-controls="app-side-navigation"
         onClick={() => setIsNavigationOpen((open) => !open)}
       />
-      <HeaderName as={Link} href="/dashboard" prefix="">
-        Purba Medinipur Puja Readiness Portal
+      <HeaderName
+        as={Link}
+        href={homeHref}
+        prefix=""
+      >
+        District Integrated Service Administrative · Purba Medinipur
       </HeaderName>
       {isNavigationOpen && (
         <button
@@ -70,55 +83,86 @@ export function AppHeader({
         aria-hidden={!isNavigationOpen}
         inert={!isNavigationOpen}
       >
-        <Button
-          as={Link}
-          kind="ghost"
-          href="/dashboard"
-          aria-current={pathname === "/dashboard" ? "page" : undefined}
-          onClick={closeNavigation}
-        >
-          Dashboard
-        </Button>
-        <Button
-          as={Link}
-          kind="ghost"
-          href="/ghats"
-          renderIcon={RainDrop}
-          aria-current={pathname === "/ghats" ? "page" : undefined}
-          onClick={closeNavigation}
-        >
-          Ghats
-        </Button>
-        <Button
-          as={Link}
-          kind="ghost"
-          href="/reports"
-          renderIcon={Report}
-          aria-current={pathname === "/reports" ? "page" : undefined}
-          onClick={closeNavigation}
-        >
-          Action Taken Report
-        </Button>
-        <Button
-          as={Link}
-          kind="ghost"
-          href="/change-password"
-          aria-current={pathname === "/change-password" ? "page" : undefined}
-          onClick={closeNavigation}
-        >
-          Change password
-        </Button>
-        {user?.role === "admin" && (
-          <Button
-            as={Link}
-            kind="ghost"
-            href="/users"
-            renderIcon={UserMultiple}
-            aria-current={pathname === "/users" ? "page" : undefined}
-            onClick={closeNavigation}
+        <section className="app-header__workspace" aria-labelledby="workspace-nav-title">
+          <h2 id="workspace-nav-title" className="app-header__module-title">
+            Workspace
+          </h2>
+          <div className="app-header__module-links">
+            <Button
+              as={Link}
+              kind="ghost"
+              href="/dashboard"
+              aria-current={pathname === "/dashboard" ? "page" : undefined}
+              onClick={closeNavigation}
+            >
+              Dashboard
+            </Button>
+          </div>
+        </section>
+        <h2 className="app-header__section-label">Modules</h2>
+        {availableModules.map((module) => (
+          <section
+            className="app-header__module"
+            key={module.id}
+            aria-labelledby={`module-nav-${module.id}`}
           >
-            Users
-          </Button>
+            <h2 id={`module-nav-${module.id}`} className="app-header__module-title">
+              {module.name}
+            </h2>
+            <div className="app-header__module-links">
+              {module.links.map(({ label, href, icon }) => (
+                <Button
+                  as={Link}
+                  kind="ghost"
+                  href={href}
+                  key={href}
+                  renderIcon={icon === "rainDrop" ? RainDrop : icon === "report" ? Report : undefined}
+                  aria-current={pathname === href ? "page" : undefined}
+                  onClick={closeNavigation}
+                >
+                  {label}
+                </Button>
+              ))}
+            </div>
+          </section>
+        ))}
+        {user && availableModules.length === 0 && (
+          <p className="app-header__no-modules">
+            No module access assigned. Ask an administrator to grant access.
+          </p>
+        )}
+        {user && (
+          <section
+            className="app-header__account"
+            aria-labelledby="account-nav-title"
+          >
+            <h2 id="account-nav-title" className="app-header__module-title">
+              Account
+            </h2>
+            <div className="app-header__module-links">
+              <Button
+                as={Link}
+                kind="ghost"
+                href="/change-password"
+                aria-current={pathname === "/change-password" ? "page" : undefined}
+                onClick={closeNavigation}
+              >
+                Change password
+              </Button>
+              {(user.role === "admin" || user.role === "super_admin") && (
+                <Button
+                  as={Link}
+                  kind="ghost"
+                  href="/users"
+                  renderIcon={UserMultiple}
+                  aria-current={pathname === "/users" ? "page" : undefined}
+                  onClick={closeNavigation}
+                >
+                  Users
+                </Button>
+              )}
+            </div>
+          </section>
         )}
       </nav>
       <div className="app-header__actions">

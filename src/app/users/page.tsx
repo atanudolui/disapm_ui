@@ -7,6 +7,7 @@ import {
 import {
   Button,
   Column,
+  Checkbox,
   Grid,
   InlineNotification,
   Modal,
@@ -26,6 +27,7 @@ import { SuccessToast } from "@/components/success-toast";
 import { getApiUrl } from "@/lib/api-url";
 import { fetchGet } from "@/lib/fetch-get";
 import { validateTextFields } from "@/lib/field-validation";
+import { MODULES } from "@/lib/modules";
 import { type FormEvent, useCallback, useEffect, useState } from "react";
 
 const IS_DEMO_LOGIN =
@@ -38,11 +40,12 @@ interface UserRecord {
   username: string;
   name: string;
   role: UserRole;
+  moduleRoles?: Record<string, "user" | "admin">;
   createdAt: string;
   updatedAt?: string;
 }
 
-type UserRole = "user" | "admin";
+type UserRole = "user" | "admin" | "super_admin";
 
 function readDemoUsers(): UserRecord[] {
   const savedUsers = localStorage.getItem(DEMO_USERS_KEY);
@@ -59,7 +62,7 @@ function readDemoUsers(): UserRecord[] {
         typeof user.createdAt === "string" &&
         (user.role === undefined ||
           user.role === "user" ||
-          user.role === "admin"),
+          user.role === "admin" || user.role === "super_admin"),
     )
   ) {
     throw new Error("The demo user list is invalid. Clear it and try again.");
@@ -72,6 +75,7 @@ function readDemoUsers(): UserRecord[] {
         : `user-${user.id.slice(0, 8)}`,
     name: typeof user.name === "string" ? user.name : "User",
     role: user.role ?? "user",
+    moduleRoles: user.moduleRoles ?? {},
     createdAt: user.createdAt,
     ...(typeof user.updatedAt === "string"
       ? { updatedAt: user.updatedAt }
@@ -94,7 +98,8 @@ export default function UsersPage() {
   const [username, setUsername] = useState("");
   const [name, setName] = useState("");
   const [password, setPassword] = useState("");
-  const [role, setRole] = useState<UserRole>("user");
+  const [isSuperAdmin, setIsSuperAdmin] = useState(false);
+  const [moduleRoles, setModuleRoles] = useState<Record<string, "user" | "admin">>({ chhath_puja: "user" });
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [isSaving, setIsSaving] = useState(false);
   const [page, setPage] = useState(1);
@@ -104,7 +109,7 @@ export default function UsersPage() {
   const filteredUsers = (
     normalizedUserSearch
       ? users.filter((user) =>
-          [user.name, user.username, user.role].some((value) =>
+          [user.name, user.username].some((value) =>
             value.toLocaleLowerCase().includes(normalizedUserSearch),
           ),
         )
@@ -163,7 +168,7 @@ export default function UsersPage() {
         throw new Error("Unable to verify your account role.");
       }
       const profile: UserRecord = await profileResponse.json();
-      if (profile.role !== "admin") {
+      if (profile.role !== "admin" && profile.role !== "super_admin") {
         router.replace("/dashboard");
         return;
       }
@@ -210,7 +215,8 @@ export default function UsersPage() {
         setUsername("");
         setName("");
         setPassword("");
-        setRole("user");
+        setIsSuperAdmin(false);
+        setModuleRoles({ chhath_puja: "user" });
         setFieldErrors({});
         setError("");
         setIsFormOpen(true);
@@ -221,7 +227,8 @@ export default function UsersPage() {
           setUsername(user.username);
           setName(user.name);
           setPassword("");
-          setRole(user.role);
+          setIsSuperAdmin(user.role === "super_admin");
+          setModuleRoles(user.moduleRoles ?? {});
           setFieldErrors({});
           setError("");
           setIsFormOpen(true);
@@ -242,7 +249,8 @@ export default function UsersPage() {
     setUsername("");
     setName("");
     setPassword("");
-    setRole("user");
+    setIsSuperAdmin(false);
+    setModuleRoles({ chhath_puja: "user" });
     setError("");
     setNotice("");
     setFieldErrors({});
@@ -255,7 +263,8 @@ export default function UsersPage() {
     setUsername(user.username);
     setName(user.name);
     setPassword("");
-    setRole(user.role);
+    setIsSuperAdmin(user.role === "super_admin");
+    setModuleRoles(user.moduleRoles ?? {});
     setError("");
     setNotice("");
     setFieldErrors({});
@@ -322,7 +331,8 @@ export default function UsersPage() {
                     ...user,
                     username: normalizedUsername,
                     name: name.trim(),
-                    role,
+                    role: isSuperAdmin ? "super_admin" : editingUser?.role === "super_admin" ? "user" : user.role,
+                    moduleRoles: isSuperAdmin ? {} : moduleRoles,
                     updatedAt: now,
                   }
                 : user,
@@ -332,7 +342,8 @@ export default function UsersPage() {
                 id: crypto.randomUUID(),
                 username: normalizedUsername,
                 name: name.trim(),
-                role,
+                role: isSuperAdmin ? "super_admin" : "user",
+                moduleRoles: isSuperAdmin ? {} : moduleRoles,
                 createdAt: now,
                 updatedAt: now,
               },
@@ -356,7 +367,12 @@ export default function UsersPage() {
             body: JSON.stringify({
               username,
               name,
-              role,
+              ...(isSuperAdmin
+                ? { role: "super_admin" }
+                : editingUser?.role === "super_admin"
+                  ? { role: "user" }
+                  : {}),
+              moduleRoles: isSuperAdmin ? {} : moduleRoles,
               ...(password ? { password } : {}),
             }),
           },
@@ -392,7 +408,8 @@ export default function UsersPage() {
       setUsername("");
       setName("");
       setPassword("");
-      setRole("user");
+      setIsSuperAdmin(false);
+      setModuleRoles({ chhath_puja: "user" });
     } catch (caughtError) {
       const message =
         caughtError instanceof Error
@@ -554,7 +571,7 @@ export default function UsersPage() {
                         className="table-search"
                         id="users-search"
                         labelText="Search users"
-                        placeholder="Search by name, username, or role..."
+                        placeholder="Search by name or username..."
                         size="lg"
                         value={userSearch}
                         onChange={(event) => {
@@ -573,7 +590,7 @@ export default function UsersPage() {
                     {filteredUsers.length === 0 ? (
                       <div className="users-empty">
                         <h2>No users match your search</h2>
-                        <p>Try a different name, username, or role.</p>
+                        <p>Try a different name or username.</p>
                       </div>
                     ) : (
                       <>
@@ -582,7 +599,7 @@ export default function UsersPage() {
                             <tr>
                               <th scope="col">Name</th>
                               <th scope="col">Username</th>
-                              <th scope="col">Role</th>
+                              <th scope="col">Module access</th>
                               <th scope="col">Created</th>
                               <th scope="col">
                                 <span className="visually-hidden">Actions</span>
@@ -602,9 +619,12 @@ export default function UsersPage() {
                                 </td>
                                 <td>{user.username}</td>
                                 <td>
-                                  {user.role === "admin"
-                                    ? "Administrator"
-                                    : "User"}
+                                  {user.role === "super_admin" ? "All modules (Super Admin)" : Object.entries(user.moduleRoles ?? {}).length
+                                    ? Object.entries(user.moduleRoles ?? {}).map(([moduleId, moduleRole]) => {
+                                        const moduleName = MODULES.find((module) => module.id === moduleId)?.name ?? moduleId.replaceAll("_", " ");
+                                        return `${moduleName}: ${moduleRole === "admin" ? "Administrator" : "User"}`;
+                                      }).join(", ")
+                                    : "No module access"}
                                 </td>
                                 <td>
                                   {new Date(
@@ -662,17 +682,17 @@ export default function UsersPage() {
       {isFormOpen && (
         <main className="users-main form-page" id="main-content">
           <Grid>
-            <Column sm={4} md={8} lg={10} className="form-page__column">
+            <Column sm={4} md={8} lg={12} className="form-page__column">
               <div className="users-heading form-page__heading">
                 <div>
-                  <p className="dashboard-eyebrow">ADMINISTRATION</p>
+                  <p className="dashboard-eyebrow">USER MANAGEMENT</p>
                   <h1 className="dashboard-title">
                     {editingUser ? "Edit user" : "Add user"}
                   </h1>
                   <p className="dashboard-description">
                     {editingUser
                       ? "Update this account's details and access."
-                      : "Create an account for your workspace."}
+                      : "Create sign-in details and choose the district services this user can access."}
                   </p>
                 </div>
                 <Button
@@ -693,67 +713,128 @@ export default function UsersPage() {
               )}
               <form
                 className="users-form form-page__surface"
+                aria-label={editingUser ? "Edit user" : "Add user"}
                 onSubmit={(event) => void handleSave(event)}
               >
-                <TextInput
-                  id="user-username"
-                  labelText="Username"
-                  helperText="Must be unique. Usernames are case-insensitive."
-                  invalid={Boolean(fieldErrors.username)}
-                  invalidText={fieldErrors.username}
-                  value={username}
-                  onChange={(event) => {
-                    setUsername(event.currentTarget.value);
-                    setFieldErrors((current) => ({ ...current, username: "" }));
-                  }}
-                  maxLength={64}
-                />
-                <TextInput
-                  id="user-name"
-                  labelText="Name"
-                  invalid={Boolean(fieldErrors.name)}
-                  invalidText={fieldErrors.name}
-                  value={name}
-                  onChange={(event) => {
-                    setName(event.currentTarget.value);
-                    setFieldErrors((current) => ({ ...current, name: "" }));
-                  }}
-                  maxLength={120}
-                />
-                <Select
-                  id="user-role"
-                  labelText="Role"
-                  value={role}
-                  onChange={(event) =>
-                    setRole(
-                      event.currentTarget.value === "admin" ? "admin" : "user",
-                    )
-                  }
+                <section className="user-form-section" aria-labelledby="user-account-heading">
+                  <div className="user-form-section__heading">
+                    <span className="user-form-section__step">01</span>
+                    <div>
+                      <h2 id="user-account-heading">Account details</h2>
+                      <p>Set up the user’s sign-in information.</p>
+                    </div>
+                  </div>
+                  <div className="user-form-account-fields">
+                    <TextInput
+                      id="user-name"
+                      labelText="Full name"
+                      invalid={Boolean(fieldErrors.name)}
+                      invalidText={fieldErrors.name}
+                      value={name}
+                      onChange={(event) => {
+                        setName(event.currentTarget.value);
+                        setFieldErrors((current) => ({ ...current, name: "" }));
+                      }}
+                      maxLength={120}
+                    />
+                    <TextInput
+                      id="user-username"
+                      labelText="Username"
+                      helperText="Unique; usernames are not case-sensitive."
+                      invalid={Boolean(fieldErrors.username)}
+                      invalidText={fieldErrors.username}
+                      value={username}
+                      onChange={(event) => {
+                        setUsername(event.currentTarget.value);
+                        setFieldErrors((current) => ({ ...current, username: "" }));
+                      }}
+                      maxLength={64}
+                    />
+                    <PasswordInput
+                      id="user-password"
+                      labelText={editingUser ? "New password (optional)" : "Password"}
+                      helperText={editingUser ? "Leave blank to keep the current password." : "At least 8 characters."}
+                      invalid={Boolean(fieldErrors.password)}
+                      invalidText={fieldErrors.password}
+                      autoComplete="new-password"
+                      value={password}
+                      onChange={(event) => {
+                        setPassword(event.currentTarget.value);
+                        setFieldErrors((current) => ({ ...current, password: "" }));
+                      }}
+                      minLength={8}
+                      maxLength={72}
+                    />
+                  </div>
+                </section>
+
+                <section
+                  className="user-form-section user-form-access"
+                  aria-labelledby="user-access-heading"
                 >
-                  <SelectItem value="admin" text="Administrator" />
-                  <SelectItem value="user" text="User" />
-                </Select>
-                <PasswordInput
-                  id="user-password"
-                  labelText={
-                    editingUser ? "New password (optional)" : "Password"
-                  }
-                  helperText={
-                    editingUser
-                      ? "Leave blank to keep the current password."
-                      : "At least 8 characters."
-                  }
-                  invalid={Boolean(fieldErrors.password)}
-                  invalidText={fieldErrors.password}
-                  autoComplete="new-password"
-                  value={password}
-                  onChange={(event) => {
-                    setPassword(event.currentTarget.value);
-                    setFieldErrors((current) => ({ ...current, password: "" }));
-                  }}
-                  minLength={8}
-                  maxLength={72}
-                />
+                  <div className="user-form-section__heading">
+                    <span className="user-form-section__step">02</span>
+                    <div>
+                      <h2 id="user-access-heading">Access and roles</h2>
+                      <p>Choose which modules this account can use and what it can do.</p>
+                    </div>
+                  </div>
+                  <div className="user-super-admin-card">
+                    <Checkbox
+                      id="user-super-admin"
+                      labelText="Super Admin"
+                      checked={isSuperAdmin}
+                      onChange={(_event, { checked }) => setIsSuperAdmin(checked)}
+                    />
+                    <p>Give this user full access to every module, including modules added later.</p>
+                  </div>
+                  {!isSuperAdmin && (
+                    <div className="users-module-roles">
+                      <div className="users-module-roles__heading">
+                        <h3>Module assignments</h3>
+                        <p>Users can access only the modules assigned below.</p>
+                      </div>
+                      <div className="users-module-roles__table-wrap">
+                        <table className="users-module-roles__table">
+                          <thead>
+                            <tr><th scope="col">Module</th><th scope="col">Role</th></tr>
+                          </thead>
+                          <tbody>
+                            {MODULES.map(({ id, name: moduleName, description }) => (
+                              <tr key={id}>
+                                <th scope="row">
+                                  <span className="users-module-roles__name">{moduleName}</span>
+                                  <span className="users-module-roles__description">{description}</span>
+                                </th>
+                                <td>
+                                  <Select
+                                    id={`user-module-role-${id}`}
+                                    labelText={`${moduleName} role`}
+                                    hideLabel
+                                    value={moduleRoles[id] ?? "none"}
+                                    onChange={(event) => {
+                                      const selectedRole = event.currentTarget.value;
+                                      setModuleRoles((current) => {
+                                        const next = { ...current };
+                                        if (selectedRole === "none") delete next[id];
+                                        else next[id] = selectedRole === "admin" ? "admin" : "user";
+                                        return next;
+                                      });
+                                    }}
+                                  >
+                                    <SelectItem value="none" text="No access" />
+                                    <SelectItem value="admin" text="Administrator" />
+                                    <SelectItem value="user" text="User" />
+                                  </Select>
+                                </td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  )}
+                </section>
                 <div className="form-page__actions">
                   <Button kind="secondary" type="button" onClick={closeForm}>
                     Cancel

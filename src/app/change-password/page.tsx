@@ -22,7 +22,8 @@ interface UserProfile {
   id: string;
   username: string;
   name: string;
-  role: "user" | "admin";
+  role: "user" | "admin" | "super_admin";
+  moduleRoles?: Record<string, "user" | "admin">;
 }
 
 export default function ChangePasswordPage() {
@@ -153,7 +154,7 @@ export default function ChangePasswordPage() {
       <AppHeader
         user={profile}
         onSignOut={handleLogout}
-        ariaLabel="Purba Medinipur Puja Readiness Portal change password"
+        ariaLabel="District Integrated Service Administrative Portal change password"
       />
 
       <main className="dashboard-main change-password-main" id="main-content">

@@ -135,7 +135,7 @@ const INSPECTION_AREAS = [
 type AreaKey = (typeof INSPECTION_AREAS)[number]["key"];
 type WaterbodyType = "river" | "pond";
 type ChecklistStatus = "compliant" | "deficiency" | "not_applicable";
-type UserRole = "admin" | "user";
+type UserRole = "admin" | "user" | "super_admin";
 
 function isFestivalOccasion(value: string): value is FestivalOccasion {
   return FESTIVAL_OCCASIONS.some((occasion) => occasion === value);
@@ -195,6 +195,7 @@ interface UserProfile {
   username: string;
   name: string;
   role: UserRole;
+  moduleRoles?: Record<string, "user" | "admin">;
 }
 
 interface GhatFormState {
