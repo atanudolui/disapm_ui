@@ -324,7 +324,7 @@ export default function UsersPage() {
         ) {
           throw new Error("This username is already in use.");
         }
-        const updatedUsers = editingUser
+        const updatedUsers: UserRecord[] = editingUser
           ? currentUsers.map((user) =>
               user.id === editingUser.id
                 ? {
