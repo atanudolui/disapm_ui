@@ -17,7 +17,6 @@ import {
 } from "@carbon/react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { AppHeader } from "@/components/app-header";
 import { AppBreadcrumbs } from "@/components/app-breadcrumbs";
 import { getApiUrl } from "@/lib/api-url";
 import { fetchGet } from "@/lib/fetch-get";
@@ -499,8 +498,6 @@ export default function ReportsPage() {
 
   return (
     <>
-      <AppHeader user={profile} onSignOut={handleLogout} />
-
       <main className="report-main" id="main-content">
         <AppBreadcrumbs />
         <Grid>

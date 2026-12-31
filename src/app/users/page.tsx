@@ -21,7 +21,6 @@ import {
   Tile,
 } from "@carbon/react";
 import { useRouter } from "next/navigation";
-import { AppHeader } from "@/components/app-header";
 import {
   AppBreadcrumbs,
 } from "@/components/app-breadcrumbs";
@@ -504,15 +503,6 @@ export default function UsersPage() {
 
   return (
     <>
-      <AppHeader
-        user={
-          currentUserName
-            ? { name: currentUserName, role: "admin" }
-            : null
-        }
-        onSignOut={handleLogout}
-      />
-
       {notice && (
         <SuccessToast message={notice} onClose={() => setNotice("")} />
       )}

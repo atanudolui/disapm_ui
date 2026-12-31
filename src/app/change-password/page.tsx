@@ -9,7 +9,6 @@ import {
   Tile,
 } from "@carbon/react";
 import { useRouter } from "next/navigation";
-import { AppHeader } from "@/components/app-header";
 import { AppBreadcrumbs } from "@/components/app-breadcrumbs";
 import { getApiUrl } from "@/lib/api-url";
 import { fetchGet } from "@/lib/fetch-get";
@@ -152,12 +151,6 @@ export default function ChangePasswordPage() {
 
   return (
     <>
-      <AppHeader
-        user={profile}
-        onSignOut={handleLogout}
-        ariaLabel="District Integrated Service Administrative Portal change password"
-      />
-
       <main className="dashboard-main change-password-main" id="main-content">
         <AppBreadcrumbs />
         <Grid>

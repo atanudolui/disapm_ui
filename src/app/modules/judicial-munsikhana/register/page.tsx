@@ -12,7 +12,6 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AppBreadcrumbs } from "@/components/app-breadcrumbs";
-import { AppHeader } from "@/components/app-header";
 import { getApiUrl } from "@/lib/api-url";
 import { fetchGet } from "@/lib/fetch-get";
 
@@ -117,7 +116,6 @@ export default function JudicialMunsikhanaRegisterPage() {
 
   return (
     <>
-      <AppHeader user={user} onSignOut={handleLogout} />
       <main className="users-main" id="main-content">
         <AppBreadcrumbs
           entries={[

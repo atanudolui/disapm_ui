@@ -15,7 +15,6 @@ import {
 } from "@carbon/react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { AppHeader } from "@/components/app-header";
 import { AppBreadcrumbs } from "@/components/app-breadcrumbs";
 import { getApiUrl } from "@/lib/api-url";
 import { fetchGet } from "@/lib/fetch-get";
@@ -149,8 +148,6 @@ export default function DashboardPage() {
 
   return (
     <>
-      <AppHeader user={user} onSignOut={handleLogout} />
-
       <main className="dashboard-main" id="main-content">
         <AppBreadcrumbs />
         <Grid>

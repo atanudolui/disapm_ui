@@ -9,7 +9,6 @@ import {
 } from "@carbon/react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { AppHeader } from "@/components/app-header";
 import { getApiUrl } from "@/lib/api-url";
 import { type FormEvent, useState } from "react";
 
@@ -64,11 +63,6 @@ export default function LoginPage() {
 
   return (
     <>
-      {/* <AppHeader
-        user={null}
-        onSignOut={() => undefined}
-        variant="login"
-      /> */}
       <main className="login-page">
         <section className="login-aside" aria-label="Welcome">
           <figure className="login-aside__photo">

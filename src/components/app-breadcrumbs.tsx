@@ -32,12 +32,10 @@ const PAGE_BREADCRUMBS: Record<string, BreadcrumbEntry[]> = {
   ],
   "/modules/chhath-puja/dashboard": [
     { label: "Dashboard", href: "/dashboard" },
-    { label: "Services", href: "/dashboard" },
     { label: "Chhath Puja" },
   ],
   "/modules/judicial-munsikhana/dashboard": [
     { label: "Dashboard", href: "/dashboard" },
-    { label: "Services", href: "/dashboard" },
     { label: "Judicial Munsikhana" },
   ],
   "/login": [{ label: "Login" }],

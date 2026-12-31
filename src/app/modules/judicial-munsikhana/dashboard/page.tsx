@@ -11,7 +11,6 @@ import {
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { AppHeader } from "@/components/app-header";
 import { AppBreadcrumbs } from "@/components/app-breadcrumbs";
 import { getApiUrl } from "@/lib/api-url";
 import { fetchGet } from "@/lib/fetch-get";
@@ -73,7 +72,6 @@ export default function JudicialMunsikhanaDashboardPage() {
 
   return (
     <>
-      <AppHeader user={user} onSignOut={handleLogout} />
       <main className="dashboard-main module-hub" id="main-content">
         <AppBreadcrumbs />
         <Grid>

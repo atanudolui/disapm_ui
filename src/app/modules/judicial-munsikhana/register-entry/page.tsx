@@ -13,7 +13,6 @@ import {
 import { useRouter } from "next/navigation";
 import { type FormEvent, useEffect, useState } from "react";
 import { AppBreadcrumbs } from "@/components/app-breadcrumbs";
-import { AppHeader } from "@/components/app-header";
 import { getApiUrl } from "@/lib/api-url";
 import { fetchGet } from "@/lib/fetch-get";
 import { validateTextFields } from "@/lib/field-validation";
@@ -292,7 +291,6 @@ export default function JudicialMunsikhanaRegisterEntryPage() {
 
   return (
     <>
-      <AppHeader user={user} onSignOut={handleLogout} />
       <main className="users-main form-page" id="main-content">
         <AppBreadcrumbs
           entries={[

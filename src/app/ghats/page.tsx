@@ -27,7 +27,6 @@ import {
   Tile,
 } from "@carbon/react";
 import { useRouter } from "next/navigation";
-import { AppHeader } from "@/components/app-header";
 import {
   AppBreadcrumbs,
   type BreadcrumbEntry,
@@ -950,8 +949,6 @@ export default function GhatsPage() {
 
   return (
     <>
-      <AppHeader user={profile} onSignOut={handleLogout} />
-
       {notice && (
         <SuccessToast message={notice} onClose={() => setNotice("")} />
       )}

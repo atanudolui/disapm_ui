@@ -19,7 +19,6 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { AppHeader } from "@/components/app-header";
 import { AppBreadcrumbs } from "@/components/app-breadcrumbs";
 import { getApiUrl } from "@/lib/api-url";
 import { fetchGet } from "@/lib/fetch-get";
@@ -133,9 +132,7 @@ export default function DashboardPage() {
 
   return (
     <>
-      <AppHeader user={user} onSignOut={handleLogout} />
       <main className="dashboard-main module-hub" id="main-content">
-        <AppBreadcrumbs />
         <Grid>
           <Column sm={4} md={8} lg={16}>
             {error && (
