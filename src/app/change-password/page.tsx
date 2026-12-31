@@ -10,6 +10,7 @@ import {
 } from "@carbon/react";
 import { useRouter } from "next/navigation";
 import { AppHeader } from "@/components/app-header";
+import { AppBreadcrumbs } from "@/components/app-breadcrumbs";
 import { getApiUrl } from "@/lib/api-url";
 import { fetchGet } from "@/lib/fetch-get";
 import { type FormEvent, useEffect, useState } from "react";
@@ -158,6 +159,7 @@ export default function ChangePasswordPage() {
       />
 
       <main className="dashboard-main change-password-main" id="main-content">
+        <AppBreadcrumbs />
         <Grid>
           <Column sm={4} md={8} lg={16}>
             <p className="dashboard-eyebrow">ACCOUNT</p>

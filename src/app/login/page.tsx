@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight } from "@carbon/icons-react";
+import { ArrowRight, Security } from "@carbon/icons-react";
 import {
   Button,
   InlineNotification,
@@ -9,6 +9,7 @@ import {
 } from "@carbon/react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
+import { AppHeader } from "@/components/app-header";
 import { getApiUrl } from "@/lib/api-url";
 import { type FormEvent, useState } from "react";
 
@@ -62,125 +63,133 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="login-page">
-      <section className="login-aside" aria-label="Welcome">
-        <div className="login-aside__brand">
-          <span className="login-aside__brand-mark" aria-hidden="true">
-            D
-          </span>
-          <span>District Integrated Service Administrative Portal</span>
-        </div>
-        <div className="login-aside__content">
-          <p className="login-aside__eyebrow">
-            PURBA MEDINIPUR · DISTRICT SERVICES
-          </p>
-          <h1 className="login-aside__title">
-            District services, in one place.
-          </h1>
-          <p className="login-aside__description">
-            A secure workspace for Purba Medinipur&apos;s administrative
-            services and tools. Sign in to open the modules assigned to your
-            role.
-          </p>
-          <figure className="login-aside__artwork">
+    <>
+      {/* <AppHeader
+        user={null}
+        onSignOut={() => undefined}
+        variant="login"
+      /> */}
+      <main className="login-page">
+        <section className="login-aside" aria-label="Welcome">
+          <figure className="login-aside__photo">
             <Image
-              src="/district-services.svg"
-              alt="Illustration of a district administrative office and connected public service points"
-              width={1200}
-              height={650}
+              src="/login-district-office.jpeg"
+              alt="Purba Medinipur district office building"
+              width={1600}
+              height={501}
+              sizes="(max-width: 48rem) 100vw, 58vw"
               priority
             />
-            <figcaption>District administration · Connected services</figcaption>
           </figure>
-          <ul className="login-aside__features">
-            <li>
-              <span aria-hidden="true">01</span>
-              <div>
-                <strong>Service modules</strong>
-                <p>Open the services assigned to your account.</p>
-              </div>
-            </li>
-            <li>
-              <span aria-hidden="true">02</span>
-              <div>
-                <strong>Role-based access</strong>
-                <p>Sign in securely to the tools available for your role.</p>
-              </div>
-            </li>
-            <li>
-              <span aria-hidden="true">03</span>
-              <div>
-                <strong>District workspace</strong>
-                <p>Administrative services brought together in one portal.</p>
-              </div>
-            </li>
-          </ul>
-        </div>
-        <p className="login-aside__footer">
-          A shared digital workspace for Purba Medinipur.
-        </p>
-      </section>
-
-      <section className="login-panel" aria-labelledby="login-title">
-        <form className="login-form" onSubmit={handleSubmit}>
-          <div className="login-form__heading">
-            <p className="login-form__eyebrow">SECURE WORKSPACE</p>
-            <h2 className="login-form__title" id="login-title">
-              Welcome back
-            </h2>
-          </div>
-          <p className="login-form__description">
-            Sign in with your assigned username and password to continue.
-          </p>
-          {error && (
-            <InlineNotification
-              kind="error"
-              lowContrast
-              hideCloseButton
-              title="Sign-in failed"
-              subtitle={error}
-              className="login-form__notification"
+          <div className="login-aside__brand">
+            <Image
+              className="login-aside__brand-mark"
+              src="/ashoka-emblem.jpeg"
+              alt=""
+              width={72}
+              height={72}
+              aria-hidden
             />
-          )}
-          <TextInput
-            id="username"
-            name="username"
-            labelText="Username"
-            placeholder="Enter your username"
-            autoComplete="username"
-            value={username}
-            onChange={(event) => setUsername(event.currentTarget.value)}
-            required
-            maxLength={64}
-          />
-          <PasswordInput
-            id="password"
-            name="password"
-            labelText="Password"
-            autoComplete="current-password"
-            value={password}
-            onChange={(event) => setPassword(event.currentTarget.value)}
-            required
-          />
-          <Button
-            className="login-form__submit"
-            type="submit"
-            renderIcon={ArrowRight}
-            disabled={isSubmitting}
-          >
-            {isSubmitting ? "Please wait..." : "Sign in"}
-          </Button>
-          <p className="login-form__help">
-            Need access? Contact your workspace administrator.
-          </p>
-          {IS_DEMO_LOGIN && (
-            <p className="login-demo-note">
-              Development demo is enabled: sign-in will not authenticate with
-              the backend.
+            <div>
+              <span>District Integrated Service</span>
+              <strong>Administrative Portal</strong>
+            </div>
+          </div>
+          <div className="login-aside__content">
+            <p className="login-aside__eyebrow">
+              PURBA MEDINIPUR DISTRICT
             </p>
-          )}
-        </form>
-      </section>
-    </main>
+            <h1 className="login-aside__title">
+              One secure place for district services.
+            </h1>
+            <p className="login-aside__description">
+              Access the administrative tools assigned to your role through a
+              single, protected workspace.
+            </p>
+            <div className="login-aside__trust" aria-label="Portal features">
+              <span>Role-based access</span>
+              <span>Secure sign-in</span>
+              <span>District services</span>
+            </div>
+          </div>
+          <p className="login-aside__location">
+            Government of West Bengal · Purba Medinipur
+          </p>
+        </section>
+
+        <section className="login-panel" aria-labelledby="login-title">
+          <div className="login-panel__glow" aria-hidden="true" />
+          <form className="login-form" onSubmit={handleSubmit}>
+            <div className="login-form__security" aria-hidden="true">
+              <Security size={22} />
+            </div>
+            <div className="login-form__heading">
+              <p className="login-form__eyebrow">SECURE WORKSPACE</p>
+              <h2 className="login-form__title" id="login-title">
+                Welcome back
+              </h2>
+            </div>
+            <p className="login-form__description">
+              Enter your assigned credentials to continue to your district
+              services.
+            </p>
+            {error && (
+              <InlineNotification
+                kind="error"
+                lowContrast
+                hideCloseButton
+                title="Sign-in failed"
+                subtitle={error}
+                className="login-form__notification"
+              />
+            )}
+            <TextInput
+              id="username"
+              name="username"
+              labelText="Username"
+              placeholder="Enter your username"
+              autoComplete="username"
+              value={username}
+              onChange={(event) => setUsername(event.currentTarget.value)}
+              required
+              maxLength={64}
+            />
+            <PasswordInput
+              id="password"
+              name="password"
+              labelText="Password"
+              autoComplete="current-password"
+              value={password}
+              onChange={(event) => setPassword(event.currentTarget.value)}
+              required
+            />
+            <Button
+              className="login-form__submit"
+              type="submit"
+              renderIcon={ArrowRight}
+              disabled={isSubmitting}
+            >
+              {isSubmitting ? "Please wait..." : "Sign in securely"}
+            </Button>
+            <div className="login-form__secure-note">
+              <Security size={16} />
+              <span>Protected district workspace</span>
+            </div>
+            <p className="login-form__help">
+              Need access? Contact your workspace administrator.
+            </p>
+            {IS_DEMO_LOGIN && (
+              <p className="login-demo-note">
+                Development demo is enabled: sign-in will not authenticate with
+                the backend.
+              </p>
+            )}
+          </form>
+          <p className="login-panel__caption">
+            District Integrated Service Administrative Portal
+          </p>
+        </section>
+      </main>
+    </>
   );
 }

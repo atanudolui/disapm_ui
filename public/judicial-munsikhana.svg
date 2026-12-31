@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-labelledby="title description">
+  <title id="title">Judicial scales and gavel</title>
+  <desc id="description">A wooden gavel and gold scales of justice on a warm wooden desk against a dark legal-library background.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2c1b13"/>
+      <stop offset=".55" stop-color="#5a351d"/>
+      <stop offset="1" stop-color="#b8874d"/>
+    </linearGradient>
+    <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c78945"/>
+      <stop offset=".45" stop-color="#9a5728"/>
+      <stop offset="1" stop-color="#653216"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff1a6"/>
+      <stop offset=".25" stop-color="#e1a52d"/>
+      <stop offset=".55" stop-color="#8d4d08"/>
+      <stop offset=".78" stop-color="#f2c24f"/>
+      <stop offset="1" stop-color="#7a3905"/>
+    </linearGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4a2113"/>
+      <stop offset=".45" stop-color="#7f4021"/>
+      <stop offset="1" stop-color="#2a120b"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#160b07" flood-opacity=".55"/>
+    </filter>
+    <pattern id="woodgrain" width="42" height="42" patternUnits="userSpaceOnUse">
+      <path d="M0 8c12-5 23 5 42-2M0 29c14-7 28 7 42-1" fill="none" stroke="#ffd18a" stroke-opacity=".12" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="420" fill="url(#background)"/>
+  <g opacity=".38" fill="#f4d6a7">
+    <rect x="765" y="26" width="375" height="16" rx="8"/>
+    <rect x="805" y="56" width="295" height="10" rx="5"/>
+    <rect x="850" y="82" width="220" height="8" rx="4"/>
+    <rect x="725" y="118" width="440" height="8" rx="4"/>
+  </g>
+  <g opacity=".16" fill="#fff0d5">
+    <rect x="760" y="145" width="100" height="180"/>
+    <rect x="885" y="145" width="100" height="180"/>
+    <rect x="1010" y="145" width="100" height="180"/>
+  </g>
+  <rect y="306" width="1200" height="114" fill="url(#desk)"/>
+  <rect y="306" width="1200" height="114" fill="url(#woodgrain)" opacity=".55"/>
+  <path d="M0 306h1200" stroke="#efc17d" stroke-opacity=".45" stroke-width="4"/>
+  <g filter="url(#shadow)">
+    <ellipse cx="887" cy="377" rx="232" ry="24" fill="#32170d" opacity=".7"/>
+    <path d="M692 347h278l-30 38H726Z" fill="url(#wood)" stroke="#2a120b" stroke-width="4"/>
+    <path d="M724 347h214" stroke="#bd7442" stroke-width="5" opacity=".7"/>
+    <path d="M730 374h190" stroke="#2a120b" stroke-width="6" opacity=".7"/>
+  </g>
+  <g filter="url(#shadow)">
+    <path d="M1035 337l-98-18 9-25 102 15Z" fill="url(#wood)" stroke="#2a120b" stroke-width="4"/>
+    <rect x="917" y="284" width="31" height="76" rx="12" fill="url(#wood)" stroke="#2a120b" stroke-width="4" transform="rotate(-10 932 322)"/>
+    <ellipse cx="1045" cy="330" rx="43" ry="15" fill="#4a2113" stroke="#291009" stroke-width="4" transform="rotate(-10 1045 330)"/>
+    <path d="M1015 315l50 9" stroke="#b76739" stroke-width="4" opacity=".65"/>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="679" y="148" width="20" height="170" rx="9" fill="url(#gold)" stroke="#78420a" stroke-width="3"/>
+    <ellipse cx="689" cy="143" rx="18" ry="12" fill="url(#gold)" stroke="#78420a" stroke-width="3"/>
+    <ellipse cx="689" cy="321" rx="32" ry="11" fill="url(#gold)" stroke="#78420a" stroke-width="3"/>
+    <rect x="617" y="126" width="144" height="18" rx="9" fill="url(#gold)" stroke="#78420a" stroke-width="3"/>
+    <circle cx="689" cy="135" r="12" fill="url(#gold)" stroke="#78420a" stroke-width="3"/>
+    <path d="M625 135l-85 51M755 135l91 51" fill="none" stroke="#dca230" stroke-width="5"/>
+    <path d="M625 135l-28 88M755 135l27 88" fill="none" stroke="#f2c24f" stroke-width="3"/>
+    <path d="M540 186l-25 64h92l-23-64Z" fill="url(#gold)" stroke="#78420a" stroke-width="3"/>
+    <path d="M846 186l-24 64h92l-24-64Z" fill="url(#gold)" stroke="#78420a" stroke-width="3"/>
+    <path d="M512 250c12 29 67 29 94 0M821 250c14 29 68 29 94 0" fill="none" stroke="#78420a" stroke-width="5"/>
+    <path d="M520 250h78M829 250h78" stroke="#f0c358" stroke-width="4"/>
+    <circle cx="625" cy="135" r="7" fill="#f9df72"/>
+    <circle cx="755" cy="135" r="7" fill="#f9df72"/>
+  </g>
+  <g fill="#f8c55b" opacity=".42">
+    <circle cx="570" cy="95" r="4"/>
+    <circle cx="830" cy="72" r="3"/>
+    <circle cx="915" cy="98" r="5"/>
+    <circle cx="1090" cy="112" r="3"/>
+  </g>
+</svg>

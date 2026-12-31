@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "@carbon/charts-react/styles.css";
+import { AppFooter } from "@/components/app-footer";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -11,7 +12,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en">
-      <body className="cds--g10">{children}</body>
+      <body className="cds--g10">
+        <div className="app-content">{children}</div>
+        <AppFooter />
+      </body>
     </html>
   );
 }

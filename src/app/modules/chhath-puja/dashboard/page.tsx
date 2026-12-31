@@ -16,6 +16,7 @@ import {
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { AppHeader } from "@/components/app-header";
+import { AppBreadcrumbs } from "@/components/app-breadcrumbs";
 import { getApiUrl } from "@/lib/api-url";
 import { fetchGet } from "@/lib/fetch-get";
 import { useEffect, useState } from "react";
@@ -151,6 +152,7 @@ export default function DashboardPage() {
       <AppHeader user={user} onSignOut={handleLogout} />
 
       <main className="dashboard-main" id="main-content">
+        <AppBreadcrumbs />
         <Grid>
           {!user ? (
             <Column sm={4} md={8} lg={16}>
@@ -173,10 +175,10 @@ export default function DashboardPage() {
           ) : !canUseChhathModule ? (
             <Column sm={4} md={8} lg={16}>
               <Tile className="dashboard-module-empty">
-                <p className="dashboard-eyebrow">MODULE ACCESS</p>
-                <h1 className="dashboard-title">No module access assigned</h1>
+                <p className="dashboard-eyebrow">SERVICE ACCESS</p>
+                <h1 className="dashboard-title">No service access assigned</h1>
                 <p className="dashboard-description">
-                  Ask a workspace administrator to assign you a role in a module.
+                  Ask a workspace administrator to assign you a role in a service.
                 </p>
               </Tile>
             </Column>
@@ -191,17 +193,19 @@ export default function DashboardPage() {
                     subtitle={error}
                   />
                 )}
-                <section className="dashboard-hero">
-                  <p className="dashboard-eyebrow">
-                    CHHATH PUJA · FIELD OPERATIONS
-                  </p>
-                  <h1 className="dashboard-title">
-                    Chhath Puja readiness dashboard
-                  </h1>
-                  <p className="dashboard-description">
-                    Manage ghats, inspections, and readiness reports for Purba Medinipur. Signed in as{" "}
-                    <strong>{user.name}</strong> (@{user.username}).
-                  </p>
+                <section className="dashboard-hero chhath-readiness-hero">
+                  <div className="chhath-readiness-hero__copy">
+                    <p className="dashboard-eyebrow">
+                      CHHATH PUJA · FIELD OPERATIONS
+                    </p>
+                    <h1 className="dashboard-title">
+                      Chhath Puja readiness dashboard
+                    </h1>
+                    <p className="dashboard-description">
+                      Manage ghats, inspections, and readiness reports for Purba Medinipur. Signed in as{" "}
+                      <strong>{user.name}</strong> (@{user.username}).
+                    </p>
+                  </div>
                 </section>
                 {isDemoSession && (
                   <InlineNotification

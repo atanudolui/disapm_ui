@@ -18,6 +18,7 @@ import {
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { AppHeader } from "@/components/app-header";
+import { AppBreadcrumbs } from "@/components/app-breadcrumbs";
 import { getApiUrl } from "@/lib/api-url";
 import { fetchGet } from "@/lib/fetch-get";
 import { Fragment, useCallback, useEffect, useState } from "react";
@@ -501,6 +502,7 @@ export default function ReportsPage() {
       <AppHeader user={profile} onSignOut={handleLogout} />
 
       <main className="report-main" id="main-content">
+        <AppBreadcrumbs />
         <Grid>
           <Column sm={4} md={8} lg={16}>
             <div className="report-heading">

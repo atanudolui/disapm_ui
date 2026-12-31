@@ -34,13 +34,17 @@ export const MODULES: AppModule[] = [
     ],
   },
   {
-    id: "arms_licence",
-    name: "Arms licence",
-    description: "Manage Arms licence work in its own module workspace.",
-    dashboardPath: "/modules/arms-licence/dashboard",
+    id: "judicial_munsikhana",
+    name: "Judicial Munsikhana",
+    description:
+      "Manage Judicial Munsikhana work in its own service workspace.",
+    dashboardPath: "/modules/judicial-munsikhana/dashboard",
     icon: "report",
     links: [
-      { label: "Dashboard", href: "/modules/arms-licence/dashboard" },
+      {
+        label: "Dashboard",
+        href: "/modules/judicial-munsikhana/dashboard",
+      },
     ],
   },
 ];

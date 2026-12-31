@@ -9,6 +9,7 @@ import {
   UserMultiple,
 } from "@carbon/icons-react";
 import { Button, Header, HeaderName } from "@carbon/react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -25,12 +26,14 @@ interface AppHeaderProps {
   } | null;
   onSignOut: () => void;
   ariaLabel?: string;
+  variant?: "default" | "login";
 }
 
 export function AppHeader({
   user,
   onSignOut,
   ariaLabel = "District Integrated Service Administrative Portal",
+  variant = "default",
 }: AppHeaderProps) {
   const pathname = usePathname();
   const [isNavigationOpen, setIsNavigationOpen] = useState(false);
@@ -45,7 +48,12 @@ export function AppHeader({
   const homeHref = "/dashboard";
 
   return (
-    <Header className="app-shell-header" aria-label={ariaLabel}>
+    <Header
+      className={`app-shell-header${
+        variant === "login" ? " app-shell-header--login" : ""
+      }`}
+      aria-label={ariaLabel}
+    >
       <Button
         className="app-header__menu"
         kind="ghost"
@@ -59,14 +67,22 @@ export function AppHeader({
         aria-controls="app-side-navigation"
         onClick={() => setIsNavigationOpen((open) => !open)}
       />
+      <Image
+        className="app-header__emblem"
+        src="/ashoka-emblem.jpeg"
+        alt=""
+        width={36}
+        height={36}
+        aria-hidden
+      />
       <HeaderName
         as={Link}
         href={homeHref}
         prefix=""
       >
-        District Integrated Service Administrative · Purba Medinipur
+        District Integrated Service Administrative Portal · Purba Medinipur
       </HeaderName>
-      {isNavigationOpen && (
+      {user && isNavigationOpen && (
         <button
           className="app-header__backdrop"
           type="button"
@@ -74,7 +90,8 @@ export function AppHeader({
           onClick={closeNavigation}
         />
       )}
-      <nav
+      {user && (
+        <nav
         id="app-side-navigation"
         className={`app-header__nav${
           isNavigationOpen ? " app-header__nav--open" : ""
@@ -99,7 +116,7 @@ export function AppHeader({
             </Button>
           </div>
         </section>
-        <h2 className="app-header__section-label">Modules</h2>
+        <h2 className="app-header__section-label">Services</h2>
         {availableModules.map((module) => (
           <section
             className="app-header__module"
@@ -128,7 +145,7 @@ export function AppHeader({
         ))}
         {user && availableModules.length === 0 && (
           <p className="app-header__no-modules">
-            No module access assigned. Ask an administrator to grant access.
+            No service access assigned. Ask an administrator to grant access.
           </p>
         )}
         {user && (
@@ -164,7 +181,8 @@ export function AppHeader({
             </div>
           </section>
         )}
-      </nav>
+        </nav>
+      )}
       <div className="app-header__actions">
         {user && (
           <span
@@ -174,9 +192,11 @@ export function AppHeader({
             {user.name}
           </span>
         )}
-        <Button kind="ghost" renderIcon={ArrowLeft} onClick={onSignOut}>
-          Sign out
-        </Button>
+        {user && (
+          <Button kind="ghost" renderIcon={ArrowLeft} onClick={onSignOut}>
+            Sign out
+          </Button>
+        )}
       </div>
     </Header>
   );

@@ -1,9 +1,18 @@
 "use client";
 
-import { Column, Grid, InlineNotification, Tag, Tile } from "@carbon/react";
+import {
+  Button,
+  Column,
+  Grid,
+  InlineNotification,
+  Tag,
+  Tile,
+} from "@carbon/react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AppHeader } from "@/components/app-header";
+import { AppBreadcrumbs } from "@/components/app-breadcrumbs";
 import { getApiUrl } from "@/lib/api-url";
 import { fetchGet } from "@/lib/fetch-get";
 
@@ -14,7 +23,7 @@ interface UserProfile {
   moduleRoles?: Record<string, "user" | "admin">;
 }
 
-export default function ArmsLicenceDashboardPage() {
+export default function JudicialMunsikhanaDashboardPage() {
   const router = useRouter();
   const [user, setUser] = useState<UserProfile | null>(null);
   const [error, setError] = useState("");
@@ -36,7 +45,9 @@ export default function ArmsLicenceDashboardPage() {
         const profile: UserProfile = await response.json();
         if (active) setUser(profile);
       } catch {
-        if (active) setError("Cannot reach the authentication service. Please try again.");
+        if (active) {
+          setError("Cannot reach the authentication service. Please try again.");
+        }
       } finally {
         if (active) setIsLoading(false);
       }
@@ -49,7 +60,8 @@ export default function ArmsLicenceDashboardPage() {
   }, [router]);
 
   const hasAccess =
-    user?.role === "super_admin" || Boolean(user?.moduleRoles?.arms_licence);
+    user?.role === "super_admin" ||
+    Boolean(user?.moduleRoles?.judicial_munsikhana);
 
   async function handleLogout() {
     await fetch(`${getApiUrl()}/auth/logout`, {
@@ -63,40 +75,55 @@ export default function ArmsLicenceDashboardPage() {
     <>
       <AppHeader user={user} onSignOut={handleLogout} />
       <main className="dashboard-main module-hub" id="main-content">
+        <AppBreadcrumbs />
         <Grid>
           <Column sm={4} md={8} lg={16}>
             {error && (
               <InlineNotification
                 kind="error"
                 lowContrast
-                title="Arms licence dashboard unavailable"
+                title="Judicial Munsikhana dashboard unavailable"
                 subtitle={error}
               />
             )}
             {isLoading && <p role="status">Checking your session...</p>}
             {!isLoading && user && !hasAccess && (
               <Tile className="dashboard-module-empty">
-                <p className="dashboard-eyebrow">MODULE ACCESS</p>
-                <h1 className="dashboard-title">No Arms licence access</h1>
+                <p className="dashboard-eyebrow">SERVICE ACCESS</p>
+                <h1 className="dashboard-title">
+                  No Judicial Munsikhana access
+                </h1>
                 <p className="dashboard-description">
-                  Ask a workspace administrator to assign you a role in this module.
+                  Ask a workspace administrator to assign you a role in this
+                  service.
                 </p>
               </Tile>
             )}
             {!isLoading && user && hasAccess && (
-              <section className="dashboard-hero module-hub__hero">
-                <p className="dashboard-eyebrow">MODULE WORKSPACE</p>
-                <h1 className="dashboard-title">Arms licence</h1>
-                <p className="dashboard-description">
-                  Welcome, {user.name}. You have access to the Arms licence module.
-                </p>
-                <Tag type="purple">
-                  {user.role === "super_admin"
-                    ? "Super Admin"
-                    : user.moduleRoles?.arms_licence === "admin"
-                      ? "Administrator"
-                      : "User"}
-                </Tag>
+              <section className="dashboard-hero module-hub__hero judicial-munsikhana-hero">
+                <div className="judicial-munsikhana-hero__copy">
+                  <p className="dashboard-eyebrow">SERVICE WORKSPACE</p>
+                  <h1 className="dashboard-title">Judicial Munsikhana</h1>
+                  <p className="dashboard-description">
+                    Welcome, {user.name}. You have access to the Judicial
+                    Munsikhana service.
+                  </p>
+                  <Tag type="purple">
+                    {user.role === "super_admin"
+                      ? "Super Admin"
+                      : user.moduleRoles?.judicial_munsikhana === "admin"
+                        ? "Administrator"
+                        : "User"}
+                  </Tag>
+                  <Button
+                    as={Link}
+                    href="/modules/judicial-munsikhana/register"
+                    kind="primary"
+                    className="judicial-munsikhana-hero__action"
+                  >
+                    Open JM Register
+                  </Button>
+                </div>
               </section>
             )}
           </Column>

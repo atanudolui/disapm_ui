@@ -2,7 +2,6 @@
 
 import {
   Add,
-  ArrowLeft,
 } from "@carbon/icons-react";
 import {
   Button,
@@ -23,6 +22,9 @@ import {
 } from "@carbon/react";
 import { useRouter } from "next/navigation";
 import { AppHeader } from "@/components/app-header";
+import {
+  AppBreadcrumbs,
+} from "@/components/app-breadcrumbs";
 import { SuccessToast } from "@/components/success-toast";
 import { getApiUrl } from "@/lib/api-url";
 import { fetchGet } from "@/lib/fetch-get";
@@ -517,6 +519,7 @@ export default function UsersPage() {
 
       {!isFormOpen && (
         <main className="users-main" id="main-content">
+          <AppBreadcrumbs />
           <Grid>
             <Column sm={4} md={8} lg={16}>
               <div className="users-heading">
@@ -599,7 +602,7 @@ export default function UsersPage() {
                             <tr>
                               <th scope="col">Name</th>
                               <th scope="col">Username</th>
-                              <th scope="col">Module access</th>
+                              <th scope="col">Service access</th>
                               <th scope="col">Created</th>
                               <th scope="col">
                                 <span className="visually-hidden">Actions</span>
@@ -619,12 +622,12 @@ export default function UsersPage() {
                                 </td>
                                 <td>{user.username}</td>
                                 <td>
-                                  {user.role === "super_admin" ? "All modules (Super Admin)" : Object.entries(user.moduleRoles ?? {}).length
+                                  {user.role === "super_admin" ? "All services (Super Admin)" : Object.entries(user.moduleRoles ?? {}).length
                                     ? Object.entries(user.moduleRoles ?? {}).map(([moduleId, moduleRole]) => {
                                         const moduleName = MODULES.find((module) => module.id === moduleId)?.name ?? moduleId.replaceAll("_", " ");
                                         return `${moduleName}: ${moduleRole === "admin" ? "Administrator" : "User"}`;
                                       }).join(", ")
-                                    : "No module access"}
+                                    : "No service access"}
                                 </td>
                                 <td>
                                   {new Date(
@@ -681,6 +684,13 @@ export default function UsersPage() {
 
       {isFormOpen && (
         <main className="users-main form-page" id="main-content">
+          <AppBreadcrumbs
+            entries={[
+              { label: "Dashboard", href: "/dashboard" },
+              { label: "Users", href: "/users" },
+              { label: editingUser ? "Edit user" : "Add user" },
+            ]}
+          />
           <Grid>
             <Column sm={4} md={8} lg={12} className="form-page__column">
               <div className="users-heading form-page__heading">
@@ -695,13 +705,6 @@ export default function UsersPage() {
                       : "Create sign-in details and choose the district services this user can access."}
                   </p>
                 </div>
-                <Button
-                  kind="secondary"
-                  renderIcon={ArrowLeft}
-                  onClick={closeForm}
-                >
-                  Back to users
-                </Button>
               </div>
               {error && (
                 <InlineNotification
@@ -776,7 +779,7 @@ export default function UsersPage() {
                     <span className="user-form-section__step">02</span>
                     <div>
                       <h2 id="user-access-heading">Access and roles</h2>
-                      <p>Choose which modules this account can use and what it can do.</p>
+                      <p>Choose which services this account can use and what it can do.</p>
                     </div>
                   </div>
                   <div className="user-super-admin-card">
@@ -786,18 +789,18 @@ export default function UsersPage() {
                       checked={isSuperAdmin}
                       onChange={(_event, { checked }) => setIsSuperAdmin(checked)}
                     />
-                    <p>Give this user full access to every module, including modules added later.</p>
+                    <p>Give this user full access to every service, including services added later.</p>
                   </div>
                   {!isSuperAdmin && (
                     <div className="users-module-roles">
                       <div className="users-module-roles__heading">
-                        <h3>Module assignments</h3>
-                        <p>Users can access only the modules assigned below.</p>
+                        <h3>Service assignments</h3>
+                        <p>Users can access only the services assigned below.</p>
                       </div>
                       <div className="users-module-roles__table-wrap">
                         <table className="users-module-roles__table">
                           <thead>
-                            <tr><th scope="col">Module</th><th scope="col">Role</th></tr>
+                            <tr><th scope="col">Service</th><th scope="col">Role</th></tr>
                           </thead>
                           <tbody>
                             {MODULES.map(({ id, name: moduleName, description }) => (

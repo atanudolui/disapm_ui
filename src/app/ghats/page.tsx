@@ -2,7 +2,6 @@
 
 import {
   Add,
-  ArrowLeft,
   LocationCurrent,
 } from "@carbon/icons-react";
 import {
@@ -29,6 +28,10 @@ import {
 } from "@carbon/react";
 import { useRouter } from "next/navigation";
 import { AppHeader } from "@/components/app-header";
+import {
+  AppBreadcrumbs,
+  type BreadcrumbEntry,
+} from "@/components/app-breadcrumbs";
 import { SuccessToast } from "@/components/success-toast";
 import { getApiUrl } from "@/lib/api-url";
 import { fetchGet } from "@/lib/fetch-get";
@@ -261,6 +264,24 @@ function getErrorMessage(
     ? body.message.join(" ")
     : (body.message ?? fallback);
 }
+
+const GHATS_BREADCRUMBS: BreadcrumbEntry[] = [
+  { label: "Dashboard", href: "/dashboard" },
+  {
+    label: "Chhat Puja Dashboard",
+    href: "/modules/chhath-puja/dashboard",
+  },
+  { label: "Ghats" },
+];
+
+const GHATS_FORM_BREADCRUMBS: BreadcrumbEntry[] = [
+  { label: "Dashboard", href: "/dashboard" },
+  {
+    label: "Chhat Puja Dashboard",
+    href: "/modules/chhath-puja/dashboard",
+  },
+  { label: "Ghats", href: "/ghats" },
+];
 
 async function readError(response: Response, fallback: string) {
   const body: { message?: string | string[] } = await response
@@ -937,6 +958,7 @@ export default function GhatsPage() {
 
       {!isGhatModalOpen && !isInspectionModalOpen && (
         <main className="users-main" id="main-content">
+          <AppBreadcrumbs entries={GHATS_BREADCRUMBS} />
           <Grid>
             <Column sm={4} md={8} lg={16}>
               <div className="users-heading">
@@ -1159,6 +1181,12 @@ export default function GhatsPage() {
 
       {isGhatModalOpen && (
         <main className="users-main form-page" id="main-content">
+          <AppBreadcrumbs
+            entries={[
+              ...GHATS_FORM_BREADCRUMBS,
+              { label: editingGhat ? "Edit ghat" : "Add ghat" },
+            ]}
+          />
           <Grid>
             <Column sm={4} md={8} lg={10} className="form-page__column">
               <div className="users-heading form-page__heading">
@@ -1171,13 +1199,6 @@ export default function GhatsPage() {
                     Enter the ghat and nodal officer details.
                   </p>
                 </div>
-                <Button
-                  kind="secondary"
-                  renderIcon={ArrowLeft}
-                  onClick={closeForm}
-                >
-                  Back to ghats
-                </Button>
               </div>
               {error && (
                 <InlineNotification
@@ -1369,6 +1390,16 @@ export default function GhatsPage() {
 
       {isInspectionModalOpen && (
         <main className="users-main form-page" id="main-content">
+          <AppBreadcrumbs
+            entries={[
+              ...GHATS_FORM_BREADCRUMBS,
+              {
+                label: editingInspection
+                  ? "Update inspection"
+                  : "Record inspection",
+              },
+            ]}
+          />
           <Grid>
             <Column sm={4} md={8} lg={14} className="form-page__column">
               <div className="users-heading form-page__heading">
@@ -1383,13 +1414,6 @@ export default function GhatsPage() {
                     Complete the festival details and readiness checklist.
                   </p>
                 </div>
-                <Button
-                  kind="secondary"
-                  renderIcon={ArrowLeft}
-                  onClick={closeForm}
-                >
-                  Back to ghats
-                </Button>
               </div>
               {error && (
                 <InlineNotification
